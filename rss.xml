@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/rss/rss-styles.xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>9¾</title>
+    <description>wyfsama 的前端笔记与日常随记。</description>
+    <link>https://wyfsama.github.io/</link>
+    <language>zh-CN</language>
+    <managingEditor>wyfsama</managingEditor>
+    <webMaster>wyfsama</webMaster>
+    <author>wyfsama</author>
+    <pubDate>2026-12-17T06:48:39.823Z</pubDate>
+    <lastBuildDate>2026-12-17T06:48:39.823Z</lastBuildDate>
+    <generator>Astro Litos Theme</generator>
+    <atom:link href="https://wyfsama.github.io//rss.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>窗边的下午</title>
+      <link>https://wyfsama.github.io//posts/window-afternoon</link>
+      <guid>https://wyfsama.github.io//posts/window-afternoon</guid>
+      <updated>2026-09-21T00:00:00.000Z</updated>
+      <pubDate>2026-09-21T00:00:00.000Z</pubDate>
+      <description><![CDATA[一篇用来看排版效果的短文。]]></description>
+      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/window-afternoon.Do3E5r53_Z1dH9lV.webp" alt="窗边的下午" style="width: 100%; height: auto; margin-bottom: 1em;" />
+<p>下午的光停在桌角，茶凉得刚好。</p>
+<p>本来只是想写几句试试页面，写着写着就想起上周在路边看见的那棵树。叶子还绿着，风一过，影子就在墙上散开。你好1111哈哈哈哈</p>
+<p>这种时候不适合列计划。把杯子转半圈，听外面有人下楼，也就够了。</p>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>随记</category>
+    </item>
+    <item>
+      <title>一些不常用却很有用的NPM的命令</title>
+      <link>https://wyfsama.github.io//posts/npm-commands</link>
+      <guid>https://wyfsama.github.io//posts/npm-commands</guid>
+      <updated>2021-08-25T00:00:00.000Z</updated>
+      <pubDate>2021-08-25T00:00:00.000Z</pubDate>
+      <description><![CDATA[用 npm 查询依赖版本、检查更新和管理本地包。]]></description>
+      <content:encoded><![CDATA[
+<blockquote><p>最近用 <code>vite</code> 发现老是不能下载最新的 <code>vue</code> ，只可以手动下载 <code>vue</code> 最新版，这个问题后面应该会被修复，但是苦于无法精确知道最新的 <code>vue</code> 版本号，故需要借助NPM这个包管理器来看 。</p></blockquote>
+<h2>查看远程版本</h2>
+<h3>查看所有的包版本信息</h3>
+<p><code>npm view [module] versions</code></p>
+<pre><code>&gt; npm view vue versions
+
+[
+  '0.0.0',          '0.6.0',                '0.7.0',
+  '0.7.1',          '0.7.3',                '0.7.4',
+  '0.7.5',          '0.7.6',                '0.8.0',
+  '0.8.1',          '0.8.2',                '0.8.3',
+  ...
+]
+</code></pre>
+<h3>查看包最新的版本信息</h3>
+<p><code>npm view [module] version</code></p>
+<pre><code>&gt; npm view vue version
+
+2.6.14
+</code></pre>
+<h3>查出更多的关于包的信息</h3>
+<p><code>npm info [module]</code></p>
+<pre><code>&gt; npm info vue
+
+vue@2.6.14 | MIT | deps: none | versions: 345
+Reactive, component-oriented view layer for modern web interfaces.
+https://github.com/vuejs/vue#readme
+
+keywords: vue
+
+dist     // 一些关于包的说明
+.tarball: https://repo.huaweicloud.com/repository/npm/vue/-/vue-2.6.14.tgz
+.shasum: e51aa5250250d569a3fbad3a8a5a687d6036e235
+.integrity: sha512-x2284lgYvjOMj3Za7kqzRcUSxBboHqtgRE2zlos1qWaOye5yUmHn42LB1250NJBLRwEcdrB0JRwyPTEPhfQjiQ==
+.unpackedSize: 3.0 MB
+
+maintainers: // 作者信息
+- posva &lt;posva13@gmail.com&gt;
+- yyx990803 &lt;yyx990803@gmail.com&gt;
+
+dist-tags:
+beta: 3.2.0-beta.8  csp: 1.0.28-csp     latest: 2.6.14      next: 3.2.6
+</code></pre>
+<blockquote><p>敲黑板，总结：目前用 <code>vite</code> 里面升级<code>vue</code> 的命令是 <code>npm i vue@next</code> 或者 <code>yarn add vue@next</code></p></blockquote>
+<h2>查看本地版本和路径</h2>
+<h3>查看本地包路径</h3>
+<p><code>npm ls vue</code></p>
+<pre><code>&gt; npm ls vue
+
+test1@0.0.0 C:\Users\wyfsama\Desktop\vite\test1
+└── vue@3.2.6
+</code></pre>
+<h3>查看全局包路径</h3>
+<p><code>npm ls vue -g</code></p>
+<pre><code>&gt; npm ls vue -g
+
+C:\Users\wyfsama\AppData\Roaming\npm
+└─┬ @vue/cli@4.5.9
+  ├─┬ vue-codemod@0.0.4
+  │ ├─┬ @vue/compiler-sfc@3.0.2
+  │ │ └── vue@2.6.12 deduped invalid
+  │ └── vue@3.0.2
+  └── vue@2.6.12
+</code></pre>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>Nodejs</category><category>NPM</category>
+    </item>
+    <item>
+      <title>BFC &amp; IFC</title>
+      <link>https://wyfsama.github.io//posts/bfc-ifc</link>
+      <guid>https://wyfsama.github.io//posts/bfc-ifc</guid>
+      <updated>2021-08-12T00:00:00.000Z</updated>
+      <pubDate>2021-08-12T00:00:00.000Z</pubDate>
+      <description><![CDATA[从清除浮动开始，理解块级与行内格式化上下文。]]></description>
+      <content:encoded><![CDATA[
+<h3>清除浮动</h3>
+<p>先回顾下一个老生常谈的题目，<strong>清除浮动</strong></p>
+<blockquote><p>由于浮动属性会带来元素半脱离文档流状态（文字不脱离，毕竟浮动设计之初是为了文字的环绕服务的)，故造成父盒子的塌陷，这就引申出需要清除浮动的概念。</p></blockquote>
+<p>方法如下：</p>
+<p>1.给父盒子加一个空 <code>div</code>，给其设置<code>clear：both；</code></p>
+<p>不推荐，语义化差</p>
+<p>2.加一个内容为空的伪类，给其设置<code>clear：both；</code></p>
+<p>推荐</p>
+<p>3.利用 <code>BFC</code> 特性，给父盒子设置 <code>overflow:hidden</code> 或者<code>overflow:auto</code> 等</p>
+<p>不推荐，简单粗暴，会是盒子里面原本要超出的部分被裁剪掉</p>
+<h3>BFC</h3>
+<p>为什么 <code>BFC</code> 可以让塌陷的父盒子不受浮动影响呢？</p>
+<p>先搞清 <code>BFC</code> 是啥?</p>
+<blockquote><p>Block Fomartting Context , 块级格式化上下文 , BFC 是规定内部块级元素的一个环境，一个规则。内部独立渲染不影响外部，反之亦然。</p></blockquote>
+<p>他由三个概念组成：</p>
+<h4>Block</h4>
+<p>约束的对象为内部的块级元素</p>
+<h4>Fomartting （格式 规则）</h4>
+<ul>
+<li>一个块级元素独占一行，自上而下排列</li>
+<li>垂直距离 <code>margin</code> 决定，垂直 <code>margin</code> 会重叠</li>
+<li>盒子总是从左侧排列</li>
+</ul>
+<h4>Context（上下文 环境）</h4>
+<ul>
+<li>容器和内部元素共同构成的环境</li>
+<li>子项平等 相互影响</li>
+<li>子项可以产生新的上下文，套娃</li>
+</ul>
+<p>未完 ~ ~</p>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>CSS</category>
+    </item>
+    <item>
+      <title>你也许不知道的CSS权重</title>
+      <link>https://wyfsama.github.io//posts/css-specificity</link>
+      <guid>https://wyfsama.github.io//posts/css-specificity</guid>
+      <updated>2021-08-11T00:00:00.000Z</updated>
+      <pubDate>2021-08-11T00:00:00.000Z</pubDate>
+      <description><![CDATA[从一道选择器题目看 CSS 优先级如何计算。]]></description>
+      <content:encoded><![CDATA[
+<p>看到一个很有意思的CSS权重问题：</p>
+<pre><code>&lt;div class="outer" id="app"&gt;
+  &lt;div class="inner"&gt;
+    &lt;p class="highlight"&gt;测试文本&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code>#app .inner:not(#div) .highlight {
+  color: red;
+}
+
+#app .highlight:nth-of-type(1):nth-last-of-type(1) {
+  color: blue;
+}
+</code></pre>
+<p>这个 <strong>测试文本</strong> 是什么颜色</p>
+<p>先按照我理解的选择器权重来判断一下</p>
+<blockquote><p><code>!imporntant</code> &gt; 行内（1000）&gt; id (100) &gt; class或者伪类 （10）&gt; 元素或者伪元素(1) &gt; *</p></blockquote>
+<p>这样算下来:</p>
+<ul>
+<li>第一个权重总和是 100 + 10 * 2 + 10 = 130</li>
+<li>第二个权重总和是 100 + 10 * 3 = 130</li>
+</ul>
+<p>第二个在后面，就近原则么~ 我选择第二个 是蓝色</p>
+<p>但是测试下来是红色的</p>
+<h4>我不知道的CSS权重细节</h4>
+<blockquote><p>要特别注意 <code>:not()</code> 伪类，在优先级计算中不会被看作是伪类，但是在计算选择器数量时会把 <strong>其中的选择器</strong> 当做普通选择器进行计数</p><p>（<a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/:not" rel="noopener noreferrer" target="_blank"><code>:not()</code></a>）对优先级没有影响。（但是，在 <code>:not()</code> 内部声明的选择器会影响优先级） –<a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/Specificity" rel="noopener noreferrer" target="_blank">MDN</a></p></blockquote>
+<p>再回首看题目重新计算权重</p>
+<ul>
+<li>权重为：100 (<code>#app</code>) + 10 (<code>.inner</code>) + 100 (<code>#div</code>) + 10 (<code>.highlight</code>) = 220</li>
+<li>权重为：100 (<code>#app</code>) + 10 (<code>.highlight</code>) + 10 (<code>:nth-of-type(1)</code>) + 10 (<code>:nth-last-of-type(1)</code>) = 130</li>
+</ul>
+<p>所以最终颜色为红色， interesting</p>
+<h4><code>:not()</code></h4>
+<blockquote><p><a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS" rel="noopener noreferrer" target="_blank">CSS</a> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes" rel="noopener noreferrer" target="_blank">伪类</a> <strong><code>:not()</code></strong> 用来匹配不符合一组选择器的元素。由于它的作用是防止特定的元素被选中，它也被称为<em>反选伪类</em>（<em>negation pseudo-class</em>）。</p></blockquote>
+<ul>
+<li>
+<p><code>:not(.foo)</code> 将匹配任何非 <code>.foo</code> 的元素，包括<code>html</code> <code>body</code></p>
+<p>这意味着<code>:not(.foo)</code> 是给非 <code>.foo</code> 的元素加权重的，自身没有权重的作用，受到<code>html</code> <code>body</code>影响会使自身继承样式</p>
+<p>比如：</p>
+</li>
+</ul>
+<pre><code>&lt;p&gt;测试文本&lt;/p&gt;
+</code></pre>
+<pre><code>:not(p) {
+   color: red;
+}
+</code></pre>
+<p>自身也变成了红色，为了避免影响，就必须给自身一点权重，如：</p>
+<pre><code>p {
+    color: black;
+}
+:not(p) {
+    color: red;
+}
+</code></pre>
+<p>这样p就是 <strong>黑色</strong> 了</p>
+<ul>
+<li>可以利用这个伪类提高规则的<a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/Specificity" rel="noopener noreferrer" target="_blank">优先级</a>。例如， <code>#foo:not(#bar)</code> 和 <code>#foo</code> 会匹配相同的元素，但是前者的优先级更高。 这就是一开始题目使用到的策略</li>
+</ul>
+<h4>再总结下权重吧</h4>
+<ol>
+<li>不同的权重，权重高的生效</li>
+<li>相同的权重：就近原则，最后一个覆盖之前的</li>
+<li>无论多少个元素组成的选择器，都没有一个class选择器权重高，每个选择器的权重都有上限，就是1000 100 10 1</li>
+<li>反选伪类<code>:not()</code> 自身没有权重，但是他与选择器结合，其中的选择器会有权重，计算不能忽略其中的选择器</li>
+</ol>
+<h4>参考：</h4>
+<ul>
+<li><a href="https://www.w3cplus.com/css/css-specificity-things-you-should-know.html" rel="noopener noreferrer" target="_blank">你应该知道的一些事情——CSS 权重</a></li>
+<li><a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/Specificity" rel="noopener noreferrer" target="_blank">优先级 - CSS | MDN</a></li>
+</ul>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>CSS</category>
+    </item>
+    <item>
+      <title>you-get+ffmpeg提取视频BGM</title>
+      <link>https://wyfsama.github.io//posts/video-bgm</link>
+      <guid>https://wyfsama.github.io//posts/video-bgm</guid>
+      <updated>2021-05-10T00:00:00.000Z</updated>
+      <pubDate>2021-05-10T00:00:00.000Z</pubDate>
+      <description><![CDATA[用两行命令下载视频并提取音轨。]]></description>
+      <content:encoded><![CDATA[
+<p><code>you-get [URL]</code></p>
+<p><code>ffmpeg -i [input(video)] [ouput(music)]</code></p>
+<p>PS&lt;有空的话我会封装成一个&gt; App 或者做个 Web，以后下歌效率一定提高</p>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>Python</category><category>FFMpeg</category>
+    </item>
+    <item>
+      <title>Chrome标签脚本</title>
+      <link>https://wyfsama.github.io//posts/chrome-bookmarklets</link>
+      <guid>https://wyfsama.github.io//posts/chrome-bookmarklets</guid>
+      <updated>2021-05-09T00:00:00.000Z</updated>
+      <pubDate>2021-05-09T00:00:00.000Z</pubDate>
+      <description><![CDATA[把常用的 JavaScript 片段放进浏览器书签。]]></description>
+      <content:encoded><![CDATA[
+<h4>整活背景</h4>
+<p>浏览B站或者看微信公众号文章的时候，发现很多好图的时候（尤其是一些纸片人老婆的图），很想将其下载下来。这时候就需要F12审查元素，找到图片链接，再另存到本地。苦于想要的图片实在太多，这样的方法就会显得很笨了。这时候就需要好朋友JS来帮忙了！</p>
+<h4>插件宗旨</h4>
+<p>没必要的事就不做,必要的事就尽快做。–《冰菓》</p>
+<h4>原理</h4>
+<p>书签可以在网址处插入一段 <code>javascript:</code> 开头的JS片段，来作为脚本使用</p>
+<h4>使用方法</h4>
+<p>迁移说明：下方保留的是 2021 年的脚本源码，网站结构可能已经改变。请先检查脚本功能，尤其是批量取关等操作。</p>
+<h4>插件大全（持续更新中）</h4>
+<h3>获取B站视频封面</h3>
+<pre><code>javascript:window.open(document.querySelector('[itemprop=\'image\']').content)
+</code></pre>
+<h3>获取微信文章封面</h3>
+<pre><code>javascript:let imgUrl=document.querySelector('[property=\'twitter:image\']').content;window.open(imgUrl)
+</code></pre>
+<h3>网页双屏</h3>
+<pre><code>javascript:document.write('&lt;HTML&gt;&lt;HEAD&gt;&lt;/HEAD&gt;&lt;FRAMESET COLS=\'50%25,*\'&gt;&lt;FRAME SRC=' + location.href + '&gt;&lt;FRAME SRC=' + location.href + '&gt;&lt;/FRAMESET&gt;&lt;/HTML&gt;')
+</code></pre>
+<h3>加速播放</h3>
+<pre><code>javascript:document.querySelector('video').playbackRate=15
+</code></pre>
+<h3>微博全部取关</h3>
+<pre><code>javascript:$(\'.btn_link.S_txt1\').click();$$(\'.member_li\').forEach(l=&gt;l.click());$(\'.W_btn_a[node-type=\'cancelFollowBtn\']\').click();$(\'[node-type=\'ok\']\').click();
+</code></pre>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>DOM</category><category>JavaScript</category>
+    </item>
+    <item>
+      <title>探究数组方法的使用技巧</title>
+      <link>https://wyfsama.github.io//posts/array-methods</link>
+      <guid>https://wyfsama.github.io//posts/array-methods</guid>
+      <updated>2021-04-14T00:00:00.000Z</updated>
+      <pubDate>2021-04-14T00:00:00.000Z</pubDate>
+      <description><![CDATA[整理 JavaScript 数组的转换、遍历和操作方法。]]></description>
+      <content:encoded><![CDATA[
+<h2>转字符方法</h2>
+<h3>Array.prototype.toString</h3>
+<p><code>Array.prototype.toString</code> 数组无论被嵌套多少层都会被转成 <code>String</code></p>
+<pre><code>let arr = [1, [2, [3, 4], 4], 1];
+arr.toString(); //1,2,3,4,4,1
+</code></pre>
+<h3>Array.prototype.join</h3>
+<p><code>Array.prototype.join</code> 将数组各成员按照某字符串进行连接并且装换成 <code>String</code>，与<code>String.prototype.split</code> 相对应</p>
+<pre><code>let arr = [1, 2, 3];
+console.log(arr.join()); //1,2,3
+console.log(arr.join("")); //123
+console.log(arr.join(" ")); //1 2 3
+console.log(arr.join("-")); //1-2-3
+</code></pre>
+<h2>堆栈方法</h2>
+<h3>Array.prototype.push Array.prototype.pop</h3>
+<p><code>Array.prototype.push</code> 数组末尾添加元素 ，返回长度</p>
+<p><code>Array.prototype.pop</code> 数组末尾去除元素 ，返回去除项</p>
+<pre><code>let arr = [1, 2, 3];
+console.log(arr, arr.push(5)); //[ 1, 2, 3, 5 ] 4
+console.log(arr, arr.pop()); //[ 1, 2, 3 ] 5
+</code></pre>
+<h3>Array.prototype.unshift Array.prototype.shift</h3>
+<p><code>Array.prototype.unshift</code> 数组头部添加元素 ，返回长度</p>
+<p><code>Array.prototype.shift</code> 数组头部去除元素 ，返回去除项</p>
+<pre><code>let arr = [1, 2, 3];
+console.log(arr, arr.unshift(5)); //[ 5, 1, 2, 3 ] 4
+console.log(arr, arr.shift()); //[ 1, 2, 3 ] 5
+</code></pre>
+<blockquote><p>堆栈方法均改变原数组</p></blockquote>
+<h2>排序方法</h2>
+<h3>Array.prototype.reverse</h3>
+<p><code>Array.prototype.reverse</code>  排序和其中元素大小无关，反转数组，<strong>改变原数组</strong> ， 视觉上反转数组</p>
+<pre><code>let arr = ["a", 12, 3];
+console.log(arr, arr.reverse()); //[ 3, 2, 'a' ] [ 3, 2, 'a' ]
+</code></pre>
+<h3>Array.prototype.sort</h3>
+<p><code>Array.prototype.sort</code></p>
+<p>当<code>arr.sort()</code>不传入函数时，会将数组数组中的各元素转成 <code>String</code> , 再按照每个 <code>String</code> 的 <code>Unicode</code> 编码大小比较，进行升序排列，<strong>改变原数组</strong></p>
+<pre><code>let arr = ["a", "c", 1, 50];
+console.log({
+  a: "a".charCodeAt(),
+  c: "c".charCodeAt(),
+  1: "1".charCodeAt(),
+  50: "50".charCodeAt(), //{ '1': 49, '50': 53, a: 97, c: 99 }
+});
+console.log(arr.sort()); //[ 1, 50, 'a', 'c' ]
+</code></pre>
+<blockquote><p>针对元素为数字字符串和数字的排序</p></blockquote>
+<p><code>Array.prototype.sort</code>  为 <strong>高阶函数</strong> ，给其传入一个 <strong>回调函数</strong> ，根据返回值不同可以控制 <em>升序</em> 或者 <em>降序</em></p>
+<pre><code>let arr = ["20", "1", 1, 50];
+console.log(
+  arr.sort(
+    (a, b) =&gt; a - b // 返回a-b，即为从小到大，升序排列  //返回b-a，即为从大到小，降序排列
+  )
+);
+</code></pre>
+<h2>拼接方法</h2>
+<h3>Array.prototype.concat</h3>
+<p><code>Array.prototype.concat</code>  主要用于拼接数组，<strong>返回新数组，不改变原数组</strong></p>
+<pre><code>let arr =[1,2]
+console.log(arr.concat(1,2)，arr); // [ 1, 2, 1, 2 ] [ 1, 2 ]
+console.log(arr.concat([1,2])，arr); // [ 1, 2, 1, 2 ] [ 1, 2 ]
+console.log(arr.concat([1,[2])，arr); // [ 1, 2, 1,[ 2 ]] [ 1, 2 ]
+</code></pre>
+<blockquote><p>等价于使用 <strong>展开运算符</strong> 拼接数组</p></blockquote>
+<pre><code>let arr = [1, 2];
+let arr1 = [1, 2];
+console.log([...arr, ...arr1]); //[ 1, 2, 1, 2 ]
+</code></pre>
+<h2>删改方法</h2>
+<h3>Array.prototype.slice</h3>
+<p><code>Array.prototype.slice(start,end)</code>  从数组<code>start</code>项截取到<code>end</code>项，左闭右开，返回截取元素组成的新数组，<strong>不改变原数组</strong></p>
+<pre><code>let arr = [1, 2, 3, 4];
+console.log(arr.slice(), arr); //[ 1, 2, 3, 4 ] [ 1, 2, 3, 4 ]
+console.log(arr.slice(0), arr); //[ 1, 2, 3, 4 ] [ 1, 2, 3, 4 ]
+console.log(arr.slice(1), arr); //[ 2, 3, 4 ] [ 1, 2, 3, 4 ]
+console.log(arr.slice(-1), arr); //[ 4 ] [ 1, 2, 3, 4 ]
+console.log(arr.slice(1, 3), arr); //[ 2, 3 ] [ 1, 2, 3, 4 ]
+console.log(arr.slice(-3, -1), arr); //[ 2, 3 ] [ 1, 2, 3, 4 ]
+console.log(arr.slice(3, 1), arr); //[] [ 1, 2, 3, 4 ] end&gt;start则返回空数组
+</code></pre>
+<h3>Array.prototype.splice</h3>
+<p><code>Array.prototype.splice(start,删除的个数,添加的值)</code>  可以删除或添加值，返回删除的值，<code>改变原数组</code></p>
+<pre><code>let arr = [1, 2, 3];
+console.log(arr.splice(0, 2, 4), arr); //[ 1, 2 ] [ 4, 3 ]
+</code></pre>
+<h2>查找方法</h2>
+<h3>Array.prototype.indexOf &amp; Array.prototype.lastIndexOf</h3>
+<p><code>Array.prototype.index</code> 正向查询某值在数组中的位置，有即返回索引</p>
+<p><code>Array.prototype.lastIndexOf</code> 反向查询某值在数组中的位置，有即返回索引</p>
+<pre><code>let arr = [1, 2, 3, 2];
+console.log(arr.indexOf(2)); // 1
+console.log(arr.lastIndexOf(2)); // 3
+</code></pre>
+<h3>Array.prototype.includes</h3>
+<p><code>Array.prototype.includes</code> 查询是否有值，有即返回 <code>true</code></p>
+<pre><code>let arr = [1, 2, 3, 2];
+console.log(arr.includes(2)); //true
+</code></pre>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>JavaScript</category>
+    </item>
+    <item>
+      <title>浅谈冒泡和捕获</title>
+      <link>https://wyfsama.github.io//posts/event-propagation</link>
+      <guid>https://wyfsama.github.io//posts/event-propagation</guid>
+      <updated>2021-04-01T00:00:00.000Z</updated>
+      <pubDate>2021-04-01T00:00:00.000Z</pubDate>
+      <description><![CDATA[从事件流理解捕获、目标与冒泡阶段。]]></description>
+      <content:encoded><![CDATA[
+<blockquote><p>了解冒泡和捕获之前，先要了解什么是事件和事件流</p></blockquote>
+<p><strong>事件</strong> ：事件是可以被JS检测到的行为，当我们与页面交互时，事件就会产生</p>
+<p><strong>事件流</strong> ：触发事件会产生事件流，单个元素受到影响后会传播给其他元素，事件流描述的是页面中接受事件的顺序，分为<strong>冒泡</strong>和<strong>捕获</strong></p>
+<h4><strong>冒泡</strong></h4>
+<blockquote><p>一个子元素触发事件后，事件会从该子元素起一层一层向上传播，从下往上</p></blockquote>
+<pre><code>graph BTdiv --&gt; body --&gt; html --&gt; document
+</code></pre>
+<h4>捕获</h4>
+<blockquote><p>一个子元素触发事件后，事件会从最顶层父级一层一层向下传播，从下往上</p></blockquote>
+<pre><code>graph TBdocument --&gt; html --&gt; body --&gt; div
+</code></pre>
+<h4>三种事件监听函数下的事件流</h4>
+<p>1.直接在<code>html</code>中定义事件</p>
+<pre><code>&lt;style&gt;
+        #father{
+            margin: 20px auto;
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+        }
+        #son{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+&lt;/style&gt;
+
+&lt;div id="father" onclick="console.log('father')"&gt; //点击#father而不点击#son 只会输出father
+     &lt;div id="son" onclick="console.log('son')"&gt; // 点击#son 依次输出son father，属于冒泡
+     &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>结论：直接在<code>html</code>中定义事件只会冒泡</p>
+<p>2.<code>DOM0</code> 级 事件</p>
+<pre><code>&lt;style&gt;
+      #father {
+        margin: 20px auto;
+        width: 200px;
+        height: 200px;
+        background-color: blue;
+      }
+      #son {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+      }
+&lt;/style&gt;
+
+&lt;div id="father"&gt;  //点击#father而不点击#son 只会输出father
+     &lt;div id="son"&gt;&lt;/div&gt;  // 点击#son 依次输出son father，属于冒泡
+&lt;/div&gt;
+
+&lt;script&gt;
+      
+      father.onclick = function () {
+        console.log("father");
+      };
+      
+      son.onclick = function () {      
+        console.log("son");
+      };
+    
+&lt;/script&gt;
+</code></pre>
+<p>结论：<code>dom0</code> 只会冒泡</p>
+<blockquote><p>html行内绑定事件和dom0级别一样</p></blockquote>
+<p>3.<code>DOM2</code>级 事件</p>
+<blockquote><p><code>dom2</code>  级格式为 <code>el.addEventListener('click',fn,false)</code> 其中 <code>dom2</code> 级第三个默认 <code>false</code>，改为 <code>true</code> 就变为事件捕获。</p></blockquote>
+<pre><code>&lt;style&gt;
+      #father {
+        margin: 20px auto;
+        width: 200px;
+        height: 200px;
+        background-color: blue;
+      }
+      #son {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+      }
+&lt;/style&gt;
+
+&lt;div id="father"&gt;
+    &lt;div id="son"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+      father.addEventListener(
+        "click",
+        () =&gt; {
+          console.log("father");
+        },
+        true
+      );
+    
+      son.addEventListener(
+        "click",
+        () =&gt; {
+          console.log("son");
+        },
+        true
+      );
+    
+&lt;/script&gt;
+</code></pre>
+<ul>
+<li>都是 <code>true</code> 的时候，father 和 son 都是捕获，输出father son，点击father 只输出 father</li>
+<li>都是 <code>false</code> 的时候，father 和 son 都是冒泡，输出son father，点击father 只输出 father</li>
+<li>father 事件监听函数参数为 <code>true</code> , son 事件监听函数参数为 <code>false</code> 时，father 为捕获，son 为冒泡，输出father son，点击father 只输出 father</li>
+<li>father 事件监听函数参数为 <code>false</code>, son 事件监听函数参数为 <code>true</code> 时，son为捕获，father为冒泡，输出son father，点击father 只输出 father</li>
+</ul>
+<blockquote><p>总结：</p><p>事件流的模型是自上而下捕获，到达目标，然后再自下而上冒泡。就像小球从空中落地再弹起。<br />
+1.事件捕获阶段<br />
+2.处于目标阶段<br />
+3.事件冒泡阶段</p></blockquote>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>DOM</category><category>JavaScript</category>
+    </item>
+    <item>
+      <title>元素居中挑战</title>
+      <link>https://wyfsama.github.io//posts/css-centering</link>
+      <guid>https://wyfsama.github.io//posts/css-centering</guid>
+      <updated>2021-03-30T00:00:00.000Z</updated>
+      <pubDate>2021-03-30T00:00:00.000Z</pubDate>
+      <description><![CDATA[用不同的 CSS 写法把一个正方形放在另一个正方形中央。]]></description>
+      <content:encoded><![CDATA[
+<h2>元素居中挑战</h2>
+<blockquote><p>看看自己能写出多少种元素居中的方法，持续更新中</p></blockquote>
+<p>需要呈现的效果如下，宽高 500px 的正方形盒子里面居中拜访一个 200px 的盒子</p>
+<img src="/center-example.svg" alt="元素居中示意图（重绘）" />
+<h3>Flex</h3>
+<p>把父元素变成弹性盒子，然后设置<code>justify-content: center;</code> 和 <code>align-items: center;</code> 让子元素居中</p>
+<pre><code>.parent {
+  width: 500px;
+  height: 500px;
+  border: 1px solid black;
+  margin: 200px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.son {
+  border: 1px solid red;
+  width: 200px;
+  height: 200px;
+}
+</code></pre>
+<h3>Grid</h3>
+<p>和<code>Flex</code> 一样</p>
+<pre><code>.parent {
+  width: 500px;
+  height: 500px;
+  border: 1px solid black;
+  margin: 200px auto;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+.son {
+  border: 1px solid red;
+  width: 200px;
+  height: 200px;
+}
+</code></pre>
+<h3>定位 + translate</h3>
+<p>先通过父相子绝让 <code>son</code> 绝对定位，设置子元素的 <code>top</code> 和 <code>left</code> 的值为 50%（注意此时百分比的参照物是父元素），子元素左上角的点位于元素中间，在让子元素相对自身向左上各移动 50% <code>transform: translate(-50%, -50%)</code> （translate 的百分比参照自身）</p>
+<pre><code>.parent {
+  width: 500px;
+  height: 500px;
+  border: 1px solid black;
+  margin: 200px auto;
+  position: relative;
+}
+.son {
+  border: 1px solid red;
+  width: 200px;
+  height: 200px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  -o-transform: translate(-50%, -50%);
+}
+</code></pre>
+<h3>定位 + margin</h3>
+<p>子元素绝对定位，并且设置子的<code>top</code> <code>left</code> <code>right</code> <code>bottom</code> 均为 0，这其实是设置了子元素所占的空间位置，在设置 <code>margin：auto</code> 实现上下左右居中</p>
+<p>参考：<a href="https://stackoverflow.com/questions/28080910/what-does-top-0-left-0-bottom-0-right-0-mean" rel="noopener noreferrer" target="_blank">What does “top: 0; left: 0; bottom: 0; right: 0;” mean?</a></p>
+<pre><code>.parent {
+  width: 500px;
+  height: 500px;
+  border: 1px solid black;
+  margin: 200px auto;
+  position: relative;
+}
+.son {
+  border: 1px solid red;
+  width: 200px;
+  height: 200px;
+  position: absolute;
+  margin: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+</code></pre>
+<h3>calc() + margin 或者 定位</h3>
+<p>calc(50% - 子元素一半宽度（高度)）可以的出居中所需宽高，其中calc中的百分数指的是相对于父元素的大小设定的比率</p>
+<pre><code>.parent {
+  width: 500px;
+  height: 500px;
+  border: 1px solid black;
+  margin: 200px auto;
+}
+.son {
+  border: 1px solid red;
+  width: 200px;
+  height: 200px;
+  margin: calc(50% - 100px);
+}
+</code></pre>
+<h3>伪元素 + inline-block + vertical-align</h3>
+<p>利用行内块元素 <code>vertical-align: middle;</code> 垂直中心对齐原理，伪元素宽度设为 0，实现视觉上只有一个元素。伪元素也可以用一个空盒子替代，与为了清除浮动创造一个空盒子的思想类似。</p>
+<pre><code>.parent {
+  width: 500px;
+  height: 500px;
+  border: 1px solid black;
+  margin: 200px auto;
+  text-align: center;
+}
+.son {
+  border: 1px solid red;
+  width: 200px;
+  height: 200px;
+  vertical-align: middle;
+  display: inline-block;
+}
+.parent::after {
+  content: "";
+  width: 0px;
+  height: 100%;
+  vertical-align: middle;
+  display: inline-block;
+}
+</code></pre>
+<blockquote><p>暂时先这6种方法，以后想到了再补充 ~ ~</p></blockquote>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>CSS</category>
+    </item>
+    <item>
+      <title>关于防抖和节流</title>
+      <link>https://wyfsama.github.io//posts/debounce-throttle</link>
+      <guid>https://wyfsama.github.io//posts/debounce-throttle</guid>
+      <updated>2021-03-30T00:00:00.000Z</updated>
+      <pubDate>2021-03-30T00:00:00.000Z</pubDate>
+      <description><![CDATA[通过具体场景区分防抖与节流的触发时机。]]></description>
+      <content:encoded><![CDATA[
+<h2>防抖 debounce</h2>
+<p>在事件被触发n秒后再执行回调函数，如果在这n秒内又被触发，则重新计时。</p>
+<p><code>防抖</code> 类似于游戏里的 <code>施法前摇</code> ，只有当前摇吟唱事件结束时，才能触发技能。</p>
+<p><strong>实际场景</strong>：在输入框里输入一段文字，不断触发某事件，如向后台一直发送数据，故需要防抖来控制此时不断执行的回调函数。</p>
+<pre><code>let input = document.querySelector("input");
+
+let timer;
+function debounce(fn, delay = 300) {
+    let timer;
+    return function () {
+        if (timer) {
+          clearTimeout(timer);
+        }
+          timer = setTimeout(fn, delay);
+    };
+}
+
+input.onkeydown = debounce(() =&gt; console.log(input.value), 1000);
+</code></pre>
+<p>利用闭包封装一个 <code>debounce</code> 函数,从而达到1s内在 <code>input</code> 框反复按键里不会触发事件，若停下按键操作1s后触发事件。</p>
+<h2>节流 throttling</h2>
+<p>每隔一段时间，只执行一次函数。</p>
+<p><code>节流</code> 类似于游戏里的 <code>技能CD</code> ，一段时间只执行一次。</p>
+<pre><code>let div = document.querySelector("div");
+
+function throttling(fn, delay = 1000) {
+  let timer;
+  return function () {
+    if (timer) {
+      return;
+    }
+    timer = setTimeout(() =&gt; {
+      fn.apply(this,arguments)
+      timer = null;
+    }, delay);
+  };
+}
+
+div.ondrag = throttling((e) =&gt; console.log(e.offsetX));
+</code></pre>
+<p>利用闭包封装一个 <code>throttling</code> 函数,从而达到拖拽 <code>div</code> 时每1s触发一次事件。</p>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>DOM</category><category>JavaScript</category>
+    </item>
+  </channel>
+</rss>

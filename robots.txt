@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wyfsama.github.io/sitemap-index.xml
