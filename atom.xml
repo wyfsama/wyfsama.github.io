@@ -5,7 +5,7 @@
   <subtitle>wyfsama 的前端笔记与日常随记。</subtitle>
   <link href="https://wyfsama.github.io//atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://wyfsama.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-17T07:02:09.562Z</updated>
+  <updated>2026-12-22T02:55:32.974Z</updated>
   <language>zh-CN</language>
   <id>https://wyfsama.github.io//</id>
   <author>
@@ -15,6 +15,35 @@
   <generator uri="https://github.com/Dnzzk2/Litos" version="5.0">Astro Litos Theme</generator>
   <rights>Copyright © 2026 wyfsama</rights>
   
+  <entry>
+    <title>you-get+ffmpeg提取视频BGM</title>
+    <link href="https://wyfsama.github.io//posts/video-bgm" rel="alternate" type="text/html"/>
+    <id>https://wyfsama.github.io//posts/video-bgm</id>
+    <updated>2026-12-22T00:00:00.000Z</updated>
+    <published>2021-05-10T00:00:00.000Z</published>
+    <author>
+      <name>wyfsama</name>
+    </author>
+    <summary type="text">五年前写下的两行命令，今天有了一个 Windows 小工具。用拾音先试听，再保存视频里的音轨。</summary>
+    <content type="html"><![CDATA[
+<h2>2026 年 12 月更新</h2>
+<p>五年前写这篇文章时，我在末尾留了这么一句话。</p>
+<blockquote><p>PS&lt;有空的话我会封装成一个&gt; App 或者做个 Web，以后下歌效率一定提高</p></blockquote>
+<p>这个坑终于填上了。我把它做成了一个 Windows 小工具，叫<a href="https://github.com/wyfsama/sona" rel="noopener noreferrer" target="_blank">拾音（Sona）</a>。</p>
+<p>我最想省掉的是试听前的等待。比如喜欢的配乐在第八分钟才响起来，以前得等视频下完才能提取。现在把视频拖进拾音，点一下波形靠后的那一段，听听有没有旁白，再决定要不要保存。</p>
+<p>本地视频可以直接试听。粘贴 B 站的 BV 链接也可以试试，遇到支持分段读取的视频，缓冲一小段就能播放。保存时默认选「原始音轨」，这样能省去一次转码。碰到只认 MP3 的播放器，再切到 MP3。</p>
+<p>标题里的「提取 BGM」说得有点宽了。拾音保存的是整条音轨，混在一起的配乐、人声和音效都会留下。请只处理自己有权使用的内容。</p>
+<p><a href="https://github.com/wyfsama/sona#readme" rel="noopener noreferrer" target="_blank">查看拾音源码和使用说明</a></p>
+<h2>2021 年的两行命令</h2>
+<p>喜欢用终端的话，还是可以分两步做。先用 you-get 下载视频，已经有本地文件就跳过这一步。</p>
+<pre><code>you-get "视频链接"
+</code></pre>
+<p>再把下面的 <code>input.mp4</code> 换成实际文件名，用 FFmpeg 把第一条音轨转成 MP3。</p>
+<pre><code>ffmpeg -i "input.mp4" -map 0:a:0 -vn -c:a libmp3lame -q:a 2 "output.mp3"
+</code></pre>]]></content>
+    <category term="Python" />
+    <category term="FFMpeg" />
+  </entry>
   <entry>
     <title>窗边的下午</title>
     <link href="https://wyfsama.github.io//posts/window-afternoon" rel="alternate" type="text/html"/>
@@ -236,23 +265,6 @@ C:\Users\wyfsama\AppData\Roaming\npm
 <li><a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/Specificity" rel="noopener noreferrer" target="_blank">优先级 - CSS | MDN</a></li>
 </ul>]]></content>
     <category term="CSS" />
-  </entry>
-  <entry>
-    <title>you-get+ffmpeg提取视频BGM</title>
-    <link href="https://wyfsama.github.io//posts/video-bgm" rel="alternate" type="text/html"/>
-    <id>https://wyfsama.github.io//posts/video-bgm</id>
-    <updated>2021-05-10T00:00:00.000Z</updated>
-    <published>2021-05-10T00:00:00.000Z</published>
-    <author>
-      <name>wyfsama</name>
-    </author>
-    <summary type="text">用两行命令下载视频并提取音轨。</summary>
-    <content type="html"><![CDATA[
-<p><code>you-get [URL]</code></p>
-<p><code>ffmpeg -i [input(video)] [ouput(music)]</code></p>
-<p>PS&lt;有空的话我会封装成一个&gt; App 或者做个 Web，以后下歌效率一定提高</p>]]></content>
-    <category term="Python" />
-    <category term="FFMpeg" />
   </entry>
   <entry>
     <title>Chrome标签脚本</title>
