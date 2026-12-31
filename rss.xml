@@ -9,8 +9,8 @@
     <managingEditor>wyfsama</managingEditor>
     <webMaster>wyfsama</webMaster>
     <author>wyfsama</author>
-    <pubDate>2026-12-31T07:15:50.454Z</pubDate>
-    <lastBuildDate>2026-12-31T07:15:50.454Z</lastBuildDate>
+    <pubDate>2026-12-31T08:22:04.509Z</pubDate>
+    <lastBuildDate>2026-12-31T08:22:04.509Z</lastBuildDate>
     <generator>Astro Litos Theme</generator>
     <atom:link href="https://wyfsama.github.io//rss.xml" rel="self" type="application/rss+xml" />
     
@@ -21,7 +21,7 @@
       <updated>2026-12-31T00:00:00.000Z</updated>
       <pubDate>2026-12-31T00:00:00.000Z</pubDate>
       <description><![CDATA[onBeforeRouteLeave 和 onBeforeRouteUpdate 注册成了全局 beforeEach，只改 query 时也会跑到离开守卫。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/nuxt-route-guards.CUBt-oew_Z1GagGY.webp" alt="Nuxt 的路由守卫会在无关的跳转里触发" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <p>我在组件里用 <code>onBeforeRouteLeave</code> 和 <code>onBeforeRouteUpdate</code> 时，发现这两个守卫会在无关的导航里执行。</p>
 <p>按组件内守卫的语义：</p>
 <ul>
@@ -47,7 +47,7 @@
       <updated>2026-12-31T00:00:00.000Z</updated>
       <pubDate>2026-12-31T00:00:00.000Z</pubDate>
       <description><![CDATA[vue-router 5.7.2 的 typed router Volar 插件直接调了 AST 节点方法，在 vue-tsc 下会触发虚拟代码生成失败。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/vue-router-volar-ast.B_LkJDqZ_ZQJ8p4.webp" alt="Vue Router 的 Volar 插件在 vue-tsc 里报 ast.forEachChild is not a function" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <p>升级到 vue-router 5.7.2 后，跑 <code>vue-tsc</code> 做类型检查时直接挂了，报错是：</p>
 <pre><code>Type '"[Vue] Failed to generate the virtual code: ast.forEachChild is not a function"' does not satisfy the expected type 'never'
 </code></pre>
@@ -75,7 +75,7 @@
       <updated>2026-12-22T00:00:00.000Z</updated>
       <pubDate>2021-05-10T00:00:00.000Z</pubDate>
       <description><![CDATA[五年前写下的两行命令，今天有了一个 Windows 小工具。用拾音先试听，再保存视频里的音轨。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/video-bgm.CATDJI-5_ZvK7m8.webp" alt="you-get+ffmpeg提取视频BGM" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <h2>2026 年 12 月更新</h2>
 <p>五年前写这篇文章时，我在末尾留了这么一句话。</p>
 <blockquote><p>PS&lt;有空的话我会封装成一个&gt; App 或者做个 Web，以后下歌效率一定提高</p></blockquote>
@@ -101,7 +101,7 @@
       <updated>2021-08-25T00:00:00.000Z</updated>
       <pubDate>2021-08-25T00:00:00.000Z</pubDate>
       <description><![CDATA[用 npm 查询依赖版本、检查更新和管理本地包。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/npm-commands.BPotugkr_WY9Wy.webp" alt="一些不常用却很有用的NPM的命令" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <blockquote><p>最近用 <code>vite</code> 发现老是不能下载最新的 <code>vue</code> ，只可以手动下载 <code>vue</code> 最新版，这个问题后面应该会被修复，但是苦于无法精确知道最新的 <code>vue</code> 版本号，故需要借助NPM这个包管理器来看 。</p></blockquote>
 <h2>查看远程版本</h2>
 <h3>查看所有的包版本信息</h3>
@@ -176,7 +176,7 @@ C:\Users\wyfsama\AppData\Roaming\npm
       <updated>2021-08-12T00:00:00.000Z</updated>
       <pubDate>2021-08-12T00:00:00.000Z</pubDate>
       <description><![CDATA[从清除浮动开始，理解块级与行内格式化上下文。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/bfc-ifc.B3zRHRW3_2l2y1S.webp" alt="BFC & IFC" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <h3>清除浮动</h3>
 <p>先回顾下一个老生常谈的题目，<strong>清除浮动</strong></p>
 <blockquote><p>由于浮动属性会带来元素半脱离文档流状态（文字不脱离，毕竟浮动设计之初是为了文字的环绕服务的)，故造成父盒子的塌陷，这就引申出需要清除浮动的概念。</p></blockquote>
@@ -217,7 +217,7 @@ C:\Users\wyfsama\AppData\Roaming\npm
       <updated>2021-08-11T00:00:00.000Z</updated>
       <pubDate>2021-08-11T00:00:00.000Z</pubDate>
       <description><![CDATA[从一道选择器题目看 CSS 优先级如何计算。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/css-specificity.BFvQKwWk_Z2pIaJS.webp" alt="你也许不知道的CSS权重" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <p>看到一个很有意思的CSS权重问题：</p>
 <pre><code>&lt;div class="outer" id="app"&gt;
   &lt;div class="inner"&gt;
@@ -300,7 +300,7 @@ C:\Users\wyfsama\AppData\Roaming\npm
       <updated>2021-05-09T00:00:00.000Z</updated>
       <pubDate>2021-05-09T00:00:00.000Z</pubDate>
       <description><![CDATA[把常用的 JavaScript 片段放进浏览器书签。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/chrome-bookmarklets.0U1UIJoA_2qu5Sl.webp" alt="Chrome标签脚本" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <h4>整活背景</h4>
 <p>浏览B站或者看微信公众号文章的时候，发现很多好图的时候（尤其是一些纸片人老婆的图），很想将其下载下来。这时候就需要F12审查元素，找到图片链接，再另存到本地。苦于想要的图片实在太多，这样的方法就会显得很笨了。这时候就需要好朋友JS来帮忙了！</p>
 <h4>插件宗旨</h4>
@@ -335,7 +335,7 @@ C:\Users\wyfsama\AppData\Roaming\npm
       <updated>2021-04-14T00:00:00.000Z</updated>
       <pubDate>2021-04-14T00:00:00.000Z</pubDate>
       <description><![CDATA[整理 JavaScript 数组的转换、遍历和操作方法。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/array-methods.B4kcVXd4_FzIjI.webp" alt="探究数组方法的使用技巧" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <h2>转字符方法</h2>
 <h3>Array.prototype.toString</h3>
 <p><code>Array.prototype.toString</code> 数组无论被嵌套多少层都会被转成 <code>String</code></p>
@@ -446,7 +446,7 @@ console.log(arr.includes(2)); //true
       <updated>2021-04-01T00:00:00.000Z</updated>
       <pubDate>2021-04-01T00:00:00.000Z</pubDate>
       <description><![CDATA[从事件流理解捕获、目标与冒泡阶段。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/event-propagation.Dq_RhBuF_Z27V6cd.webp" alt="浅谈冒泡和捕获" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <blockquote><p>了解冒泡和捕获之前，先要了解什么是事件和事件流</p></blockquote>
 <p><strong>事件</strong> ：事件是可以被JS检测到的行为，当我们与页面交互时，事件就会产生</p>
 <p><strong>事件流</strong> ：触发事件会产生事件流，单个元素受到影响后会传播给其他元素，事件流描述的是页面中接受事件的顺序，分为<strong>冒泡</strong>和<strong>捕获</strong></p>
@@ -572,7 +572,7 @@ console.log(arr.includes(2)); //true
       <updated>2021-03-30T00:00:00.000Z</updated>
       <pubDate>2021-03-30T00:00:00.000Z</pubDate>
       <description><![CDATA[用不同的 CSS 写法把一个正方形放在另一个正方形中央。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/css-centering.Dxg_A2U4_Z2dTmlz.webp" alt="元素居中挑战" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <h2>元素居中挑战</h2>
 <blockquote><p>看看自己能写出多少种元素居中的方法，持续更新中</p></blockquote>
 <p>需要呈现的效果如下，宽高 500px 的正方形盒子里面居中拜访一个 200px 的盒子</p>
@@ -706,7 +706,7 @@ console.log(arr.includes(2)); //true
       <updated>2021-03-30T00:00:00.000Z</updated>
       <pubDate>2021-03-30T00:00:00.000Z</pubDate>
       <description><![CDATA[通过具体场景区分防抖与节流的触发时机。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/debounce-throttle.C_dxdnTT_Z1ctTNx.webp" alt="关于防抖和节流" style="width: 100%; height: auto; margin-bottom: 1em;" />
+      <content:encoded><![CDATA[
 <h2>防抖 debounce</h2>
 <p>在事件被触发n秒后再执行回调函数，如果在这n秒内又被触发，则重新计时。</p>
 <p><code>防抖</code> 类似于游戏里的 <code>施法前摇</code> ，只有当前摇吟唱事件结束时，才能触发技能。</p>
