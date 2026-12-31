@@ -9,8 +9,8 @@
     <managingEditor>wyfsama</managingEditor>
     <webMaster>wyfsama</webMaster>
     <author>wyfsama</author>
-    <pubDate>2026-12-31T02:41:41.668Z</pubDate>
-    <lastBuildDate>2026-12-31T02:41:41.668Z</lastBuildDate>
+    <pubDate>2026-12-31T07:09:25.382Z</pubDate>
+    <lastBuildDate>2026-12-31T07:09:25.382Z</lastBuildDate>
     <generator>Astro Litos Theme</generator>
     <atom:link href="https://wyfsama.github.io//rss.xml" rel="self" type="application/rss+xml" />
     
@@ -41,6 +41,34 @@
       <category>Nuxt</category><category>Vue Router</category>
     </item>
     <item>
+      <title>Vue Router 的 Volar 插件在 vue-tsc 里报 ast.forEachChild is not a function</title>
+      <link>https://wyfsama.github.io//posts/vue-router-volar-ast</link>
+      <guid>https://wyfsama.github.io//posts/vue-router-volar-ast</guid>
+      <updated>2026-12-31T00:00:00.000Z</updated>
+      <pubDate>2026-12-31T00:00:00.000Z</pubDate>
+      <description><![CDATA[vue-router 5.7.2 的 typed router Volar 插件直接调了 AST 节点方法，在 vue-tsc 下会触发虚拟代码生成失败。]]></description>
+      <content:encoded><![CDATA[
+<p>升级到 vue-router 5.7.2 后，跑 <code>vue-tsc</code> 做类型检查时直接挂了，报错是：</p>
+<pre><code>Type '"[Vue] Failed to generate the virtual code: ast.forEachChild is not a function"' does not satisfy the expected type 'never'
+</code></pre>
+<p>把 vue-router 退回 5.7.1 就恢复正常，说明问题出在 5.7.2 的 typed router Volar 插件。</p>
+<p>顺着报错去翻 <code>packages/router/src/volar/utils/typed-router.ts</code>，里面遍历 <code>&lt;script&gt;</code> 的 AST 和读取节点起始位置时，直接调了节点实例上的方法：</p>
+<ul>
+<li>遍历子节点用了 <code>ast.forEachChild(...)</code> 和 <code>node.forEachChild(...)</code>。</li>
+<li>重写 JS 里的 <code>useRoute()</code> 以及合并 <code>defineProps&lt;...&gt;()</code> 类型参数时，取起始位置用了 <code>node.getStart(ast)</code>。</li>
+</ul>
+<p>问题是 <code>vue-tsc</code> 传给 Volar 插件的 AST 节点上没有挂这些原型方法。在单测里直接用 <code>ts.createSourceFile</code> 造出来的节点带完整原型，能跑通；一到 <code>vue-tsc</code> 链路里，调 <code>ast.forEachChild</code> 就直接抛 <code>is not a function</code>，导致整个 SFC 的虚拟代码生成失败。</p>
+<p>修法是不依赖节点实例方法，统一改走 <code>ts</code> 模块导出的函数：</p>
+<ul>
+<li><code>ast.forEachChild(visit)</code> 和 <code>node.forEachChild(visit)</code> 改成 <code>ts.forEachChild(ast, visit)</code> 和 <code>ts.forEachChild(node, visit)</code>。</li>
+<li><code>node.getStart(ast)</code> 改成 <code>ts.getTokenPosOfNode(node, ast)</code>。这是 TypeScript 的内部 helper，Volar 自己也是这么取 token 起始位置的，不会像 <code>node.pos</code> 那样把前面的空白和注释算进去。</li>
+</ul>
+<p>回归测试要复现 <code>vue-tsc</code> 的无方法节点。我在 <code>beforeEach</code> 里顺着 <code>ts.createSourceFile</code> 生成节点的原型链，把 <code>forEachChild</code> 和 <code>getStart</code> 的属性描述符暂存下来并删掉，<code>afterEach</code> 再还原。这样就能覆盖 TS 里的 <code>useRoute()</code>、JS 里的 <code>useRoute()</code> 和 <code>defineProps&lt;{ a: string }&gt;()</code> 几条改写路径，没修之前这几条用例会直接报 <code>ast.forEachChild is not a function</code>。</p>
+<p>对应的修改是 <a href="https://github.com/vuejs/router/pull/3039" rel="noopener noreferrer" target="_blank">vuejs/router#3039</a>，已经合并。</p>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>Vue Router</category><category>TypeScript</category><category>Volar</category>
+    </item>
+    <item>
       <title>you-get+ffmpeg提取视频BGM</title>
       <link>https://wyfsama.github.io//posts/video-bgm</link>
       <guid>https://wyfsama.github.io//posts/video-bgm</guid>
@@ -65,20 +93,6 @@
 </code></pre>]]></content:encoded>
       <author>wyfsama</author>
       <category>Python</category><category>FFMpeg</category>
-    </item>
-    <item>
-      <title>窗边的下午</title>
-      <link>https://wyfsama.github.io//posts/window-afternoon</link>
-      <guid>https://wyfsama.github.io//posts/window-afternoon</guid>
-      <updated>2026-09-21T00:00:00.000Z</updated>
-      <pubDate>2026-09-21T00:00:00.000Z</pubDate>
-      <description><![CDATA[一篇用来看排版效果的短文。]]></description>
-      <content:encoded><![CDATA[<img src="https://wyfsama.github.io/_astro/window-afternoon.Do3E5r53_Z1dH9lV.webp" alt="窗边的下午" style="width: 100%; height: auto; margin-bottom: 1em;" />
-<p>下午的光停在桌角，茶凉得刚好。</p>
-<p>本来只是想写几句试试页面，写着写着就想起上周在路边看见的那棵树。叶子还绿着，风一过，影子就在墙上散开。你好1111哈哈哈哈</p>
-<p>这种时候不适合列计划。把杯子转半圈，听外面有人下楼，也就够了。</p>]]></content:encoded>
-      <author>wyfsama</author>
-      <category>随记</category>
     </item>
     <item>
       <title>一些不常用却很有用的NPM的命令</title>
