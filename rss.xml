@@ -9,11 +9,37 @@
     <managingEditor>wyfsama</managingEditor>
     <webMaster>wyfsama</webMaster>
     <author>wyfsama</author>
-    <pubDate>2026-12-22T08:39:48.602Z</pubDate>
-    <lastBuildDate>2026-12-22T08:39:48.602Z</lastBuildDate>
+    <pubDate>2026-12-31T02:32:31.815Z</pubDate>
+    <lastBuildDate>2026-12-31T02:32:31.815Z</lastBuildDate>
     <generator>Astro Litos Theme</generator>
     <atom:link href="https://wyfsama.github.io//rss.xml" rel="self" type="application/rss+xml" />
     
+    <item>
+      <title>Nuxt 的路由守卫会在无关的跳转里触发</title>
+      <link>https://wyfsama.github.io//posts/nuxt-route-guards</link>
+      <guid>https://wyfsama.github.io//posts/nuxt-route-guards</guid>
+      <updated>2026-12-31T00:00:00.000Z</updated>
+      <pubDate>2026-12-31T00:00:00.000Z</pubDate>
+      <description><![CDATA[onBeforeRouteLeave 和 onBeforeRouteUpdate 注册成了全局 beforeEach，只改 query 时也会跑到离开守卫。]]></description>
+      <content:encoded><![CDATA[
+<p><a href="https://github.com/nuxt/nuxt/issues/37715" rel="noopener noreferrer" target="_blank">Nuxt #37715</a> 说的是组件里的两个路由守卫：<code>onBeforeRouteLeave</code> 和 <code>onBeforeRouteUpdate</code>。</p>
+<p>它们本该只在自己这个页面的路由变化时执行：</p>
+<ul>
+<li><code>onBeforeRouteUpdate</code>：页面还在，只是路由更新了，比如只改了 query。</li>
+<li><code>onBeforeRouteLeave</code>：真的离开这个页面。</li>
+</ul>
+<p>实际不是这样。从 <code>/users/1?tab=overview</code> 跳到 <code>/users/1?tab=details</code> 时，页面组件会被复用，但 <code>onBeforeRouteLeave</code> 也会被触发。再从 <code>/users/1?tab=details</code> 跳到 <code>/about</code> 时，页面已经离开了，<code>onBeforeRouteUpdate</code> 也会被触发。</p>
+<p>原因是这两个 composable 都注册成了全局的 <code>router.beforeEach()</code>。只要注册它们的组件还在，每次导航都会跑到，并不区分这次是更新还是离开。</p>
+<p>修复没有改掉这个全局钩子，而是看注册守卫的那个组件对应的路由记录：</p>
+<ul>
+<li><code>onBeforeRouteLeave</code> 只在当前路由匹配这条记录、目标路由不再匹配时执行。</li>
+<li><code>onBeforeRouteUpdate</code> 只在当前路由和目标路由都匹配这条记录时执行。</li>
+</ul>
+<p>这样只改 query 时只会走更新守卫，离开页面时只会走离开守卫。守卫仍然不写进路由记录，所以 <code>experimental.staticRoutes</code> 下，组件内守卫不会挂到共享的路由记录上。</p>
+<p>对应的修改是 <a href="https://github.com/nuxt/nuxt/pull/37753" rel="noopener noreferrer" target="_blank">nuxt/nuxt#37753</a>，已经合并。</p>]]></content:encoded>
+      <author>wyfsama</author>
+      <category>Nuxt</category><category>Vue Router</category>
+    </item>
     <item>
       <title>you-get+ffmpeg提取视频BGM</title>
       <link>https://wyfsama.github.io//posts/video-bgm</link>
